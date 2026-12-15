@@ -144,9 +144,9 @@ app.MapGet("/tasks/stream", (TaskSource source, CancellationToken cancellationTo
 Para NDJSON, escribe un objeto serializado por línea y haz flush de la respuesta después de cada uno:
 
 ```csharp
-foreach (var task in source.ReadAsync(cancellationToken))
+await foreach (var task in source.ReadAsync(cancellationToken))
 {
-    await JsonSerializer.SerializeAsync(response.Body, task, cancellationToken);
+    await JsonSerializer.SerializeAsync(response.Body, task, cancellationToken: cancellationToken);
     await response.WriteAsync("\n", cancellationToken);
     await response.Body.FlushAsync(cancellationToken);
 }
